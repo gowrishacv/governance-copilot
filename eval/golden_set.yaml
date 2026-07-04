@@ -1,0 +1,23 @@
+# Golden Q&A pairs for Ragas evaluation.
+# ground_truth should be a direct, citable answer drawn from the AI Act text
+# you've loaded into data/raw/ai_act_text/.
+- question: What is a high-risk AI system under the EU AI Act?
+  ground_truth: >
+    A high-risk AI system is one listed in Annex III, or a safety component
+    of a product covered by EU harmonisation legislation listed in Annex I,
+    that is required to undergo a third-party conformity assessment.
+
+- question: What obligations does a provider of a high-risk AI system have?
+  ground_truth: >
+    Providers must establish a risk management system, ensure data
+    governance and quality, maintain technical documentation, enable
+    automatic logging, ensure transparency to deployers, ensure human
+    oversight, and ensure accuracy, robustness, and cybersecurity.
+
+- question: Which AI practices are prohibited under the EU AI Act?
+  ground_truth: >
+    Prohibited practices include subliminal manipulation causing harm,
+    exploitation of vulnerabilities of specific groups, social scoring by
+    public authorities, and real-time remote biometric identification in
+    publicly accessible spaces for law enforcement (subject to narrow
+    exceptions).
