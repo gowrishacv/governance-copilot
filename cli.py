@@ -1,8 +1,17 @@
 """Entry point: governance-copilot scan|ingest|ask|report."""
 import json
+import os
 from pathlib import Path
 
 import typer
+
+# ponytail: 5-line .env loader instead of a python-dotenv dependency
+if Path(".env").exists():
+    for _line in Path(".env").read_text().splitlines():
+        _line = _line.strip()
+        if _line and not _line.startswith("#") and "=" in _line:
+            _k, _, _v = _line.partition("=")
+            os.environ.setdefault(_k.strip(), _v.strip())
 
 from rag.ingest import ingest as ingest_corpus
 from reports.report_builder import write_report
@@ -14,11 +23,17 @@ app = typer.Typer()
 
 
 @app.command()
-def scan(path: Path = Path("."), out: Path = Path("findings.json")):
+def scan(
+    path: Path = Path("."),
+    out: Path = Path("findings.json"),
+    fail_on_findings: bool = typer.Option(False, help="Exit 1 if any findings (for CI gates)."),
+):
     """Scan Terraform and source code for undocumented AI usage, write raw findings."""
     findings = scan_terraform(path) + scan_code(path)
     out.write_text(json.dumps([f.to_dict() for f in findings], indent=2))
     typer.echo(f"{len(findings)} findings written to {out}")
+    if fail_on_findings and findings:
+        raise typer.Exit(1)
 
 
 @app.command()

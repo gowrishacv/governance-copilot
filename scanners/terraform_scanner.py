@@ -3,7 +3,7 @@ from pathlib import Path
 
 import hcl2
 
-from scanners.models import Finding, FindingKind, Severity
+from scanners.models import Finding, FindingKind, Severity, is_vendored
 
 # resource type substrings that indicate an AI/ML service, per cloud provider.
 # ponytail: substring match on resource type, not a full provider SDK/taxonomy lookup
@@ -76,7 +76,8 @@ def scan_file(path: Path) -> list[Finding]:
 def scan_directory(root: Path) -> list[Finding]:
     findings = []
     for tf_file in sorted(root.rglob("*.tf")):
-        findings.extend(scan_file(tf_file))
+        if not is_vendored(tf_file):
+            findings.extend(scan_file(tf_file))
     return findings
 
 

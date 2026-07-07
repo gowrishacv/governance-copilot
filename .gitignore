@@ -5,3 +5,5 @@ __pycache__/
 findings.json
 report.md
 .DS_Store
+*.egg-info/
+.air/

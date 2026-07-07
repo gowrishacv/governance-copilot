@@ -1,5 +1,13 @@
 from dataclasses import dataclass, field
 from enum import Enum
+from pathlib import Path
+
+# ponytail: fixed skip set, not configurable ignore files; add .scanignore support if needed
+SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".terraform"}
+
+
+def is_vendored(path: Path) -> bool:
+    return any(part in SKIP_DIRS for part in path.parts)
 
 
 class FindingKind(str, Enum):

@@ -7,7 +7,7 @@ if regex false-positives become a real problem.
 import re
 from pathlib import Path
 
-from scanners.models import Finding, FindingKind, Severity
+from scanners.models import Finding, FindingKind, Severity, is_vendored
 
 LLM_CALL_PATTERNS = (
     re.compile(r"\bopenai\.[A-Za-z_.]+\("),
@@ -59,7 +59,7 @@ def scan_file(path: Path) -> list[Finding]:
 def scan_directory(root: Path) -> list[Finding]:
     findings = []
     for file_path in sorted(root.rglob("*")):
-        if file_path.is_file() and file_path.suffix in SOURCE_SUFFIXES:
+        if file_path.is_file() and file_path.suffix in SOURCE_SUFFIXES and not is_vendored(file_path):
             findings.extend(scan_file(file_path))
     return findings
 
